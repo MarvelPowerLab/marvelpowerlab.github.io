@@ -186,7 +186,19 @@ function score(r,mask=null,conditions=null){if(!r?.stats)return null;const focus
 function get(id){return byID.get(id)||null}
 
 const screenPeter='mc655',creator='m218';
-function playableRecord(r){return r.id===screenPeter?{...r,name:'Peter',aliases:[...new Set([...(r.aliases||[]),'Peterpool','Peter W','Peter Wisdom','Deadpool 2','Rob Delaney'])],stats:[12,14,13,10,0,32,10,0],tier:1,ratingType:'screen'}:r}
+function isPeter(r){
+ if(!r)return false;
+ if(r.id===screenPeter)return true;
+ const key=x=>normalizeSearch(x||'').replace(/[^a-z0-9]+/g,' ').trim();
+ const named=/^(?:(?:peter|pete) wisdom|peter ?pool)(?:$| )/;
+ const alias=/^(?:(?:peter|pete) wisdom|peter ?pool)$/;
+ return named.test(key(r.name))||(r.aliases||[]).some(x=>alias.test(key(x)));
+}
+function playableRecord(r){
+ if(r.id===screenPeter)return {...r,name:'Peter',aliases:[...new Set([...(r.aliases||[]),'Peterpool','Peter W','Peter Wisdom','Deadpool 2','Rob Delaney'])],stats:[12,14,13,10,0,32,10,0],tier:1,ratingType:'screen'};
+ if(isPeter(r)&&!r.stats)return {...r,stats:[20,24,22,35,0,62,12,0],tier:2,ratingType:'original'};
+ return r;
+}
 function refresh(){data=base.map(playableRecord).map(r=>({...r,searchText:normalizeSearch([r.name,r.form,r.group,r.universe,r.debut,r.firstYear,...(r.aliases||[])].filter(Boolean).join(' '))}));data.sort(alphabet);byID=new Map(data.map(r=>[r.id,r]));ratedData=data.filter(r=>r.stats);if(!byID.has(first))first="";if(!byID.has(second))second="";renderBattle();initGauntlets();populateGauntlet();resetGauntlet()}
 function badge(r){return '<span class="badge tier'+r.tier+'">'+esc(tier[r.tier]||'Unrated')+'</span>'}
 function ratingLabel(r){return ({original:'Original fan estimate',grid:'Provisional · converted grid',screen:'Screen fan estimate',unrated:'Catalogue only · no rating'})[r.ratingType]||'Fan estimate'}
@@ -203,11 +215,11 @@ let simTimeout=null,simInterval=null,simVersion=0;
 function resetSimulation(){simVersion++;clearTimeout(simTimeout);clearInterval(simInterval);$('report').classList.add('hide');for(const id of ['result','overview','bars','recap'])$(id).innerHTML='';$('simProgress').classList.add('hide');$('simProgress').value=0;const a=get(first),b=get(second),ready=!!(a?.stats&&b?.stats);$('simulate').disabled=!ready;$('simulate').textContent='Simulate fight';$('simStatus').textContent=!a||!b?'Select both fighters.':!ready?'A selected character is catalogue-only. Choose a rated fighter.':a.ratingType==='grid'||b.ratingType==='grid'?'Ready · provisional power-grid estimate.':'Ready.'}
 function renderBattle(){const a=get(first),b=get(second);$('fighters').innerHTML=fighter(a,'left')+fighter(b,'right');for(const key of ['A','B']){$('search'+key).oninput=e=>{searchTerms[key]=e.target.value;const selected=key==='A'?first:second;const list=query(e.target.value);$('select'+key).innerHTML=battleOptions(list,selected);$('note'+key).textContent=optionNote(list)};$('select'+key).onchange=e=>{if(key==='A')first=e.target.value;else second=e.target.value;renderBattle();$('select'+key).focus({preventScroll:true})}}resetSimulation()}
 function winProbability(sa,sb){return .005+.99/(1+Math.exp(-(sa-sb)/7.5))}
-function specialRecord(r){return r.id===screenPeter||r.id===creator}
+function specialRecord(r){return isPeter(r)||r.id===creator}
 function matchOdds(a,b,sa,sb){
-  if(a.id===screenPeter&&b.id===screenPeter)return .5;
-  if(a.id===screenPeter)return .01;
-  if(b.id===screenPeter)return .99;
+  if(isPeter(a)&&isPeter(b))return .5;
+  if(isPeter(a))return .01;
+  if(isPeter(b))return .99;
   if(a.id===creator&&b.id===creator)return .5;
   if(a.id===creator)return 1;
   if(b.id===creator)return 0;
@@ -228,13 +240,13 @@ function drawReason(){return 'Neither fighter secured a decisive victory before 
 function oddsMarkup(a,b,p,label){return '<div class="odds-labels"><span>'+esc(a.name)+' <strong>'+gPct(p)+'</strong></span><span>'+esc(b.name)+' <strong>'+gPct(1-p)+'</strong></span></div><div class="odds"><span style="width:'+(p*100)+'%"></span><span style="width:'+((1-p)*100)+'%"></span></div><small>'+esc(label)+'</small>'}
 function scoresMarkup(a,b,sa,sb){return '<div class="score-pair"><div><small>'+esc(displayName(a))+'</small><div class="score">'+sa.toFixed(1)+'</div>'+badge(a)+'</div><div><small>'+esc(displayName(b))+'</small><div class="score">'+sb.toFixed(1)+'</div>'+badge(b)+'</div></div>'}
 function peterReplay(a,b,w,l){return [
- ['Opening clash',l.name+' takes the initiative while Peter keeps his composure.'],
- ['The balance shifts','Peter spots an unexpected opportunity as his opponent presses forward.'],
- ['Turning point','The exchange takes an unexpected turn and Peter gains control.'],
- ['Decisive exchange','Peter makes the most of the opening and ends the encounter in his favour.'],
- ['Aftermath','Peter emerges victorious, defying the pre-fight assessment.']
+ ['Opening clash',l.name+' takes the initiative while '+w.name+' keeps his composure.'],
+ ['The balance shifts',w.name+' spots an unexpected opportunity as his opponent presses forward.'],
+ ['Turning point','The exchange takes an unexpected turn and '+w.name+' gains control.'],
+ ['Decisive exchange',w.name+' makes the most of the opening and ends the encounter in his favour.'],
+ ['Aftermath',w.name+' emerges victorious, defying the pre-fight assessment.']
 ]}
-function fightReason(a,b,w,l,ws,ls,upset){if(w.id===screenPeter)return 'Peter capitalised on an unexpected opening and turned the contest around despite the pre-fight assessment.';return upset?'An unexpected upset overcame a '+Math.abs(ws-ls).toFixed(1)+' point overall disadvantage.':ws===ls?'The fighters were evenly matched by their shared abilities.':'A '+Math.abs(ws-ls).toFixed(1)+' point overall advantage favoured '+w.name+'.'}
+function fightReason(a,b,w,l,ws,ls,upset){if(isPeter(w))return w.name+' capitalised on an unexpected opening and turned the contest around despite the pre-fight assessment.';return upset?'An unexpected upset overcame a '+Math.abs(ws-ls).toFixed(1)+' point overall disadvantage.':ws===ls?'The fighters were evenly matched by their shared abilities.':'A '+Math.abs(ws-ls).toFixed(1)+' point overall advantage favoured '+w.name+'.'}
 
 function displayName(r){return r.name+' · '+r.form}
 function edges(a,b){return attrs.map((name,i)=>({name,i,delta:Number.isFinite(a.stats[i])&&Number.isFinite(b.stats[i])?a.stats[i]-b.stats[i]:null})).filter(x=>x.delta!==null).sort((x,y)=>y.delta-x.delta)}
@@ -257,11 +269,11 @@ if(outcome.draw){
   $('recap').innerHTML='<ol>'+drawReplay(a,b).map(x=>'<li><strong>'+esc(x[0])+'</strong><p>'+esc(x[1])+'</p></li>').join('')+'</ol>';
   $('report').classList.remove('hide');$('simProgress').classList.add('hide');$('simulate').disabled=false;$('simulate').textContent='Simulate again';$('simStatus').textContent='Battle complete.';return;
 }
-const w=outcome.win?a:b,l=outcome.win?b:a;const ws=w===a?sa:sb,ls=w===a?sb:sa,wp=w===a?p:1-p;const upset=ws<ls||w.id===screenPeter;const difficulty=upset||wp<.58?'Extreme':wp<.75?'High':wp<.9?'Moderate':'Low';const comparable=edges(a,b).length,wins=edges(a,b).filter(x=>x.delta>0).length,losses=edges(b,a).filter(x=>x.delta>0).length;const fmt=n=>(n*100).toFixed(1)+'%';
+const w=outcome.win?a:b,l=outcome.win?b:a;const ws=w===a?sa:sb,ls=w===a?sb:sa,wp=w===a?p:1-p;const upset=ws<ls||isPeter(w);const difficulty=upset||wp<.58?'Extreme':wp<.75?'High':wp<.9?'Moderate':'Low';const comparable=edges(a,b).length,wins=edges(a,b).filter(x=>x.delta>0).length,losses=edges(b,a).filter(x=>x.delta>0).length;const fmt=n=>(n*100).toFixed(1)+'%';
 $('result').innerHTML='<small>SIMULATION COMPLETE</small><h2>'+esc(w.name)+' wins</h2><p>'+esc(w.form)+' · '+difficulty+' difficulty</p>'+(upset?'<p class="upset">Underdog upset</p>':'')+'<small>Simulated result</small>';
-$('overview').innerHTML=((a.ratingType==='grid'||b.ratingType==='grid')?'<p class="partial-report">Provisional comparison: a converted grid has unknown magic, regeneration and cosmic power; both fighters are scored on shared known attributes only.</p>':'')+'<div class="analysis-block"><h3>Victory probabilities</h3><div class="odds-labels"><span>'+esc(a.name)+' <strong>'+fmt(p)+'</strong></span><span>'+esc(b.name)+' <strong>'+fmt(1-p)+'</strong></span></div><div class="odds"><span style="width:'+(p*100)+'%"></span><span style="width:'+((1-p)*100)+'%"></span></div><small>Pre-battle probability</small></div><div class="score-pair"><div><small>'+esc(displayName(a))+'</small><div class="score">'+sa.toFixed(1)+'</div>'+badge(a)+'</div><div><small>'+esc(displayName(b))+'</small><div class="score">'+sb.toFixed(1)+'</div>'+badge(b)+'</div></div><div class="analysis-block"><h3>Why '+esc(w.name)+' won</h3><p>'+esc(w.id===screenPeter?fightReason(a,b,w,l,ws,ls,upset):upset?displayName(w)+' overcame a '+Math.abs(sa-sb).toFixed(1)+' point overall disadvantage in a rare simulated upset.':displayName(w)+' converted '+(ws===ls?'an evenly matched rating':'a '+Math.abs(sa-sb).toFixed(1)+' point overall advantage')+' into a victory.')+'</p><p>Winning form advantage: '+esc(edgeText(w,l))+'. Opposing form advantage: '+esc(edgeText(l,w))+'.</p><p>'+esc(a.name)+' leads in '+wins+' ratings; '+esc(b.name)+' leads in '+losses+'; '+(comparable-wins-losses)+' comparable attributes are tied.</p><small>'+esc($('focus').selectedOptions[0].text)+' · '+esc($('prep').selectedOptions[0].text)+'</small></div>';
+$('overview').innerHTML=((a.ratingType==='grid'||b.ratingType==='grid')?'<p class="partial-report">Provisional comparison: a converted grid has unknown magic, regeneration and cosmic power; both fighters are scored on shared known attributes only.</p>':'')+'<div class="analysis-block"><h3>Victory probabilities</h3><div class="odds-labels"><span>'+esc(a.name)+' <strong>'+fmt(p)+'</strong></span><span>'+esc(b.name)+' <strong>'+fmt(1-p)+'</strong></span></div><div class="odds"><span style="width:'+(p*100)+'%"></span><span style="width:'+((1-p)*100)+'%"></span></div><small>Pre-battle probability</small></div><div class="score-pair"><div><small>'+esc(displayName(a))+'</small><div class="score">'+sa.toFixed(1)+'</div>'+badge(a)+'</div><div><small>'+esc(displayName(b))+'</small><div class="score">'+sb.toFixed(1)+'</div>'+badge(b)+'</div></div><div class="analysis-block"><h3>Why '+esc(w.name)+' won</h3><p>'+esc(isPeter(w)?fightReason(a,b,w,l,ws,ls,upset):upset?displayName(w)+' overcame a '+Math.abs(sa-sb).toFixed(1)+' point overall disadvantage in a rare simulated upset.':displayName(w)+' converted '+(ws===ls?'an evenly matched rating':'a '+Math.abs(sa-sb).toFixed(1)+' point overall advantage')+' into a victory.')+'</p><p>Winning form advantage: '+esc(edgeText(w,l))+'. Opposing form advantage: '+esc(edgeText(l,w))+'.</p><p>'+esc(a.name)+' leads in '+wins+' ratings; '+esc(b.name)+' leads in '+losses+'; '+(comparable-wins-losses)+' comparable attributes are tied.</p><small>'+esc($('focus').selectedOptions[0].text)+' · '+esc($('prep').selectedOptions[0].text)+'</small></div>';
 $('bars').innerHTML=attrs.map((k,i)=>'<div class="barrow"><span class="val">'+(a.stats[i]??'—')+'</span><div class="track reverse"><div class="fill" style="width:'+Math.min(100,a.stats[i]??0)+'%"></div></div><span class="center">'+k+'</span><div class="track"><div class="fill blue" style="width:'+Math.min(100,b.stats[i]??0)+'%"></div></div><span class="val">'+(b.stats[i]??'—')+'</span></div>').join('');
-$('recap').innerHTML='<ol>'+(w.id===screenPeter?peterReplay(a,b,w,l):replay(a,b,w,l,upset)).map(x=>'<li><strong>'+esc(x[0])+'</strong><p>'+esc(x[1])+'</p></li>').join('')+'</ol>';
+$('recap').innerHTML='<ol>'+(isPeter(w)?peterReplay(a,b,w,l):replay(a,b,w,l,upset)).map(x=>'<li><strong>'+esc(x[0])+'</strong><p>'+esc(x[1])+'</p></li>').join('')+'</ol>';
 $('report').classList.remove('hide');$('simProgress').classList.add('hide');$('simulate').disabled=false;$('simulate').textContent='Simulate again';$('simStatus').textContent='Battle complete.'}
 function startSimulation(){if(!get(first)?.stats||!get(second)?.stats)return;resetSimulation();const v=simVersion,a=get(first),b=get(second),mask=attrs.map((_,i)=>Number.isFinite(a.stats[i])&&Number.isFinite(b.stats[i])),sa=score(a,mask),sb=score(b,mask),p=matchOdds(a,b,sa,sb),start=performance.now();$('simulate').disabled=true;$('simulate').textContent='Simulating…';$('simProgress').classList.remove('hide');function tick(){if(v!==simVersion)return;const elapsed=performance.now()-start;const phase=elapsed<1700?'Analysing abilities':elapsed<3400?'Simulating the exchanges':'Resolving the outcome';$('simStatus').textContent=phase+'…';$('simProgress').value=Math.min(5000,elapsed)}tick();simInterval=setInterval(tick,100);simTimeout=setTimeout(()=>{if(v!==simVersion)return;clearInterval(simInterval);revealSimulation(a,b,sa,sb,p)},5000)}
 $('simulate').onclick=startSimulation;
@@ -334,8 +346,8 @@ function attrMarkup(a,b){return attrs.map((k,i)=>'<div class="barrow"><span clas
 function calculateStage(a,b,conditions){
   const mask=attrs.map((_,i)=>Number.isFinite(a.stats[i])&&Number.isFinite(b.stats[i])),sa=score(a,mask,conditions),sb=score(b,mask,conditions),p=matchOdds(a,b,sa,sb),outcome=matchOutcome(a,b,sa,sb,p);
   if(outcome.draw)return {a,b,sa,sb,p,draw:true,win:false,recap:drawReplay(a,b),partial:a.ratingType==='grid'||b.ratingType==='grid'};
-  const win=outcome.win,w=win?a:b,l=win?b:a,ws=win?sa:sb,ls=win?sb:sa,wp=win?p:1-p,upset=ws<ls||w.id===screenPeter,difficulty=upset||wp<.58?'Extreme':wp<.75?'High':wp<.9?'Moderate':'Low';
-  return {a,b,sa,sb,p,win,w,l,ws,ls,wp,upset,difficulty,recap:w.id===screenPeter?peterReplay(a,b,w,l):replay(a,b,w,l,upset),partial:a.ratingType==='grid'||b.ratingType==='grid'};
+  const win=outcome.win,w=win?a:b,l=win?b:a,ws=win?sa:sb,ls=win?sb:sa,wp=win?p:1-p,upset=ws<ls||isPeter(w),difficulty=upset||wp<.58?'Extreme':wp<.75?'High':wp<.9?'Moderate':'Low';
+  return {a,b,sa,sb,p,win,w,l,ws,ls,wp,upset,difficulty,recap:isPeter(w)?peterReplay(a,b,w,l):replay(a,b,w,l,upset),partial:a.ratingType==='grid'||b.ratingType==='grid'};
 }
 function gMatchCard(r){
   return '<div class="g-versus-card"><div><span class="fighter-dot"></span><strong>'+esc(r.name)+'</strong><small>'+esc(r.form)+'</small></div></div>'
