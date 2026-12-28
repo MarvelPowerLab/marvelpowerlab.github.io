@@ -115,8 +115,32 @@ progress::-webkit-progress-bar{background:#303038;border-radius:100px}progress::
 @media(max-width:850px){header{display:flex;flex-wrap:wrap;padding:15px 18px;min-height:0}nav{margin:0;padding:0;gap:5px;flex-wrap:wrap}nav button{padding:8px 14px}.home-hero{min-height:300px;padding:34px;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}.home-art{min-height:170px}.mode-card{padding:22px}.fighter{padding:19px 18px}.gauntlet-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.gauntlet-fields>label:last-child{grid-column:1/-1}.gauntlet-grid{grid-template-columns:1fr}.g-ladder{grid-row:2}}
 @media(max-width:720px){header{gap:12px}.head>div:last-child{display:flex}.brand h1 em{font-size:24px}.arena-board .layout{gap:22px}.arena-heading h2{font-size:36px}.fighter{min-height:0}.versus{top:50%;padding:8px 12px;font-size:16px}.sim-control button{width:100%;min-width:0}.battle-settings .toolbar>label{min-width:100%}.battle-settings .toolbar>button{flex:1;white-space:normal}.home-modes{grid-template-columns:1fr}.home-hero{grid-template-columns:1fr;min-height:0;padding:31px 25px}.home-intro h2{font-size:clamp(42px,10vw,62px)}.home-art{display:none}.mode-card{min-height:190px}.panel,.gauntlet-config,.g-current{padding:17px}.fighter .hero{min-height:95px}.monogram,.right .monogram,.empty-hero .monogram{width:65px;height:65px;font-size:28px}.gauntlet-fields{grid-template-columns:1fr;gap:12px}.gauntlet-fields>label:last-child{grid-column:auto}.g-actions .g-auto{width:100%;margin-left:0;padding:5px 0}.g-actions #run{min-width:0;flex:1}.g-actions button{flex:1;white-space:normal}.g-match{gap:5px;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr)}.g-versus-card{padding:11px}.g-versus-card strong{font-size:15px}.g-run-head h3{font-size:25px}.g-run-state{font-size:11px;padding:5px 6px}.g-report-body{padding:12px}.g-report-body .barrow{grid-template-columns:21px minmax(0,1fr) 81px minmax(0,1fr) 21px;gap:3px;font-size:11px}.g-ladder-heading h3{font-size:18px}.g-stage{gap:7px}.stage-name strong{font-size:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
-
 @media(max-width:720px){.arena-board .versus{display:none}}
+
+/* Custom gauntlet builder */
+.custom-builder{border:1px solid #40353e;border-radius:12px;background:linear-gradient(130deg,#261e25,#1d1d21 70%);padding:17px 18px;margin-top:20px}
+.custom-builder-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
+.custom-builder-head h3{font-size:19px;font-weight:760;letter-spacing:-.025em}
+.custom-counter{color:#edbac2;font-size:12px;font-weight:650;background:#38252e;border:1px solid #65404e;padding:5px 9px;border-radius:7px;white-space:nowrap}
+.custom-fields{display:grid;grid-template-columns:minmax(110px,.54fr) minmax(145px,1fr) minmax(0,1.24fr) auto;align-items:end;gap:12px}
+.custom-fields label{min-width:0}
+.custom-fields input[aria-invalid=true]{border-color:#ff7484;outline:1px solid #ff7484}
+.custom-add-actions{display:flex;align-items:center;gap:7px}
+.custom-add-actions button{min-height:44px;white-space:nowrap}
+.custom-add-actions #gCustomAdd{background:#43303a;border-color:#8c4958;color:#fff}
+.custom-add-actions #gCustomAdd:hover:not(:disabled){background:#59333f;border-color:#e36a80}
+.custom-tip{color:#bcb9c2;font-size:12px;line-height:1.5;margin:13px 0 0}
+.custom-ladder{max-height:690px;overflow-y:auto;scrollbar-width:thin;padding-right:3px}
+.custom-stage{padding-top:12px;padding-bottom:12px;grid-template-rows:auto auto;align-items:start}
+.custom-row-actions{display:flex;justify-content:flex-start;align-items:center;gap:6px;flex-wrap:wrap;grid-column:2/-1}
+.custom-row-actions button{min-width:32px;padding:5px 9px;font-size:12px;line-height:1.4;border-radius:7px;min-height:32px}
+.custom-row-actions button:last-child{color:#f3a0ab}
+.custom-stage.locked{opacity:1}
+.custom-pending,.custom-empty{font-size:13px;color:#aaaab6;background:#202025;border:1px dashed #41414a;border-radius:9px;padding:14px;margin:12px 0 0;line-height:1.55}
+.custom-empty{margin-top:8px}
+@media(max-width:1050px){.custom-fields{grid-template-columns:minmax(110px,.65fr) minmax(0,1fr) minmax(0,1.1fr)}.custom-add-actions{grid-column:1/-1}.custom-add-actions #gCustomAdd{min-width:150px}}
+@media(max-width:720px){.custom-builder{padding:14px}.custom-fields{grid-template-columns:1fr;gap:12px}.custom-add-actions{grid-column:auto}.custom-add-actions #gCustomAdd{flex:1;min-width:0}.custom-builder-head h3{font-size:17px}.custom-counter{font-size:11px}.custom-ladder{max-height:540px}.custom-row-actions{gap:5px}.custom-row-actions button{padding:5px 8px}}
+
 </style></head><body><div class="topline"></div><header><div class="head"><div class="brand"><span class="lab-logo" aria-hidden="true"><span>PL</span></span><h1><span class="brand-universe">MARVEL FAN PROJECT</span><em>POWER LAB</em></h1></div></div><nav aria-label="Main navigation"><button class="active" data-tab="home">Home</button><button data-tab="battle">Battle</button><button data-tab="gauntlet">Gauntlet</button></nav></header><main>
 <section id="home">
 <div class="home-hero"><div class="home-intro"><h2>Who comes<br>out on <span>top?</span></h2><p>Compare comic and MCU characters, explore their different forms, and put their abilities to the test.</p></div><div class="home-art" aria-hidden="true"><div class="match-mark"><span class="match-slice a"></span><span class="match-slice b"></span><span class="match-centre">VS</span></div></div></div>
@@ -131,13 +155,22 @@ progress::-webkit-progress-bar{background:#303038;border-radius:100px}progress::
 <label>Challenger<select id="gChoose"></select></label>
 <label>Challenge<select id="gMode"></select></label>
 </div>
+<div class="custom-builder hide" id="gCustomBuilder">
+<div class="custom-builder-head"><h3>Build your lineup</h3><span class="custom-counter" id="gCustomCount" aria-live="polite"></span></div>
+<div class="custom-fields">
+<label>Number of opponents<input id="gCustomLength" type="number" min="1" max="100" step="1" value="5" inputmode="numeric"></label>
+<label>Search opponent<input id="gCustomSearch" placeholder="Search name, alias or form" autocomplete="off"></label>
+<label>Opponent<select id="gCustomChoose" aria-label="Custom opponent"></select></label>
+<div class="custom-add-actions"><button id="gCustomAdd" type="button">Add opponent</button><button id="gCustomCancel" type="button" class="hide">Cancel</button></div>
+</div><p class="custom-tip" id="gCustomTip" role="status" aria-live="polite"></p>
+</div>
 <p class="g-description" id="gDescription"></p>
 <div class="g-actions"><button class="primary" id="run">Run gauntlet</button><button id="gNext" class="hide">Next fight</button><button id="gStop" class="hide">Stop run</button><label class="g-auto"><input type="checkbox" id="gAuto" checked> Auto-advance</label></div>
 </div>
 <div class="gauntlet-grid"><div class="g-main">
 <div class="panel g-current" id="gResult" aria-live="polite"></div>
 <div class="panel g-history hide" id="gHistoryPanel"><h3>Fight history</h3><div id="gHistory"></div></div>
-</div><aside class="panel g-ladder"><div class="g-ladder-heading"><h3>Opponent ladder</h3><span id="gLadderCount"></span></div><div id="gStages"></div></aside></div>
+</div><aside class="panel g-ladder"><div class="g-ladder-heading"><h3 id="gLadderHeading">Opponent ladder</h3><span id="gLadderCount"></span></div><div id="gStages"></div></aside></div>
 </section>
 <footer class="site-footer">Unofficial fan site · <a href="https://www.marvel.com/" target="_blank" rel="noopener">Marvel website</a><details class="source-foot"><summary>Database coverage &amp; rating methodology</summary><p>Fighter ratings are unofficial and continuity-specific. Existing hand-curated forms retain their original estimates. Screen adaptations have separate fan estimates. Catalogue-only entries are searchable but cannot be simulated until an actual starting rating is assigned.</p><p>Converted power-grid profiles use historical 1–7 minimum levels transformed to the Lab’s 0–100 scale (1→8, 2→25, 3→43, 4→60, 5→76, 6→90, 7→99). Battle IQ combines fighting and intelligence. Magic, regeneration and cosmic power are unknown and contribute zero to the composite for these provisional profiles; this can understate fighters in overall comparisons. In versus battles, both fighters are evaluated on their shared known attributes. Missing data appear as dashes, not factual zero ratings. The database covers many, not every, character and variant.</p><ul><li>Historic comic character names and publication years: <a href="https://github.com/fivethirtyeight/data/tree/master/comic-characters" target="_blank" rel="noopener">FiveThirtyEight, Comic Characters (Marvel Wikia, 2014)</a> — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, normalized names, filtered invalid rows, combined with this lab’s records.</li><li>Additional character identities and power-grid fields: <a href="https://github.com/sanand0/marvel-powers" target="_blank" rel="noopener">Marvel Powers by Sanand, from Marvel Wikia</a>. Derived ratings and tier estimates are Lab calculations.</li><li>Film/Disney+ factual credit names: <a href="https://mcueastereggs.com/characters/all/" target="_blank" rel="noopener">MCU Easter Eggs’ cast index</a> (December 2026 snapshot, with possible duplicate or mistaken credits). <a href="https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_television_series_actors_(Marvel_Television)" target="_blank" rel="noopener">Wikipedia’s Marvel Television cast list</a> (CC BY-SA 4.0) supplements Netflix, ABC and earlier series; continuity status varies. The source data is not a guarantee of complete, up-to-date canon.</li></ul></details></footer>
 </main>
@@ -191,13 +224,63 @@ const gauntlets=[{"id":"classic","title":"Street to cosmic","group":"Signature c
 const gauntletsById=new Map(gauntlets.map(g=>[g.id,g]));
 const FIGHT_MS=5000,NEXT_MS=2300;
 let gState=null,gCycle=0,gInterval=null,gFightTimeout=null,gNextTimeout=null;
+const customOpponents=[];let customEditIndex=-1;
+function isCustom(){return $('gMode').value==='custom'}
+function customLength(){const n=Number($('gCustomLength').value);return Number.isInteger(n)&&n>=1&&n<=100?n:null}
+function customComplete(){return customLength()!==null&&customOpponents.length===customLength()}
+function customCandidate(){const r=get($('gCustomChoose').value);return r?.stats?r:null}
+function customUpdateAdd(){
+  const len=customLength(),editing=customEditIndex>=0,active=!!gActive(),candidate=customCandidate(),full=len!==null&&customOpponents.length>=len;
+  $('gCustomCount').textContent=customOpponents.length+' / '+(len??'—')+' selected';
+  $('gCustomLength').setAttribute('aria-invalid',len===null?'true':'false');
+  $('gCustomAdd').textContent=editing?'Replace opponent':'Add opponent';
+  $('gCustomAdd').disabled=active||!isCustom()||!candidate||len===null||(!editing&&full);
+  $('gCustomCancel').classList.toggle('hide',!editing||active);
+  for(const id of ['gCustomLength','gCustomSearch','gCustomChoose'])$(id).disabled=active;
+  if(len===null)$('gCustomTip').textContent='Enter a whole number from 1 to 100.';
+  else if(customOpponents.length>len)$('gCustomTip').textContent='Remove '+(customOpponents.length-len)+' opponent'+(customOpponents.length-len===1?'':'s')+' or increase the length.';
+  else if(editing)$('gCustomTip').textContent='Replacing opponent '+(customEditIndex+1)+'. Choose a fighter and select Replace opponent.';
+  else if(customOpponents.length===len)$('gCustomTip').textContent='Lineup ready. Reorder or edit any opponent before starting.';
+  else $('gCustomTip').textContent='Choose opponent '+(customOpponents.length+1)+' of '+len+'. You can change the fight order in the ladder.';
+}
+function customPopulate(selected=''){
+  const list=query($('gCustomSearch').value,true);
+  $('gCustomChoose').innerHTML=battleOptions(list,selected);
+  // A stale opponent must not be accidentally added when a new search is typed.
+  $('gCustomChoose').value=selected&&list.some(r=>r.id===selected)?selected:'';
+  customUpdateAdd();
+}
+function customCancelEdit(){customEditIndex=-1;$('gCustomSearch').value='';customPopulate()}
+function customSubmit(){
+  const r=customCandidate(),len=customLength();
+  if(!isCustom()||gActive()||!r||len===null)return;
+  if(customEditIndex>=0&&customEditIndex<customOpponents.length)customOpponents[customEditIndex]=r.id;
+  else if(customOpponents.length<len)customOpponents.push(r.id);else return;
+  customCancelEdit();resetGauntlet();$('gCustomSearch').focus({preventScroll:true});
+}
+function customAction(action,index){
+  if(!isCustom()||gActive()||!Number.isInteger(index)||index<0||index>=customOpponents.length)return;
+  if(action==='edit'){
+    customEditIndex=index;const r=get(customOpponents[index]);$('gCustomSearch').value=r.name;customPopulate(r.id);$('gCustomSearch').focus({preventScroll:true});return;
+  }
+  if(action==='remove')customOpponents.splice(index,1);
+  else if(action==='up'&&index>0)[customOpponents[index-1],customOpponents[index]]=[customOpponents[index],customOpponents[index-1]];
+  else if(action==='down'&&index<customOpponents.length-1)[customOpponents[index+1],customOpponents[index]]=[customOpponents[index],customOpponents[index+1]];
+  else return;
+  customCancelEdit();resetGauntlet();
+}
+function customRowActions(i,n){
+  const b=(action,label,text,disabled=false)=>'<button type="button" data-custom-action="'+action+'" data-custom-index="'+i+'" aria-label="'+label+'" title="'+label+'"'+(disabled?' disabled':'')+'>'+text+'</button>';
+  return '<div class="custom-row-actions">'+b('up','Move opponent '+(i+1)+' up','↑',i===0)+b('down','Move opponent '+(i+1)+' down','↓',i===n-1)+b('edit','Edit opponent '+(i+1),'Edit')+b('remove','Remove opponent '+(i+1),'Remove')+'</div>';
+}
 function initGauntlets(){
   const gr=[...new Set(gauntlets.map(g=>g.group))];
-  $('gMode').innerHTML=gr.map(group=>'<optgroup label="'+esc(group)+'">'+gauntlets.filter(g=>g.group===group).map(g=>'<option value="'+esc(g.id)+'">'+esc(g.title)+'</option>').join('')+'</optgroup>').join('');
+  $('gMode').innerHTML='<optgroup label="Create your own"><option value="custom">Custom Gauntlet</option></optgroup>'+gr.map(group=>'<optgroup label="'+esc(group)+'">'+gauntlets.filter(g=>g.group===group).map(g=>'<option value="'+esc(g.id)+'">'+esc(g.title)+'</option>').join('')+'</optgroup>').join('');
+  $('gMode').value='classic';customPopulate();
 }
-function currentGauntlet(){return gauntletsById.get($('gMode').value)||gauntlets[0]}
+function currentGauntlet(){return isCustom()?{id:'custom',title:'Custom Gauntlet',description:'Your chosen opponents, in your chosen order.',stages:customOpponents.slice()}:gauntletsById.get($('gMode').value)||gauntlets[0]}
 function populateGauntlet(){if(gState&&['running','between'].includes(gState.phase))return;const old=$('gChoose').value,list=query($('gSearch').value,true);$('gChoose').innerHTML=battleOptions(list,old);resetGauntlet()}
-function gauntletStages(g,r){return g.stages.map(get).filter(x=>x&&x.stats&&x.id!==r?.id)}
+function gauntletStages(g,r){return g.stages.map(get).filter(x=>x&&x.stats&&(g.id==='custom'||x.id!==r?.id))}
 function gClearTimers(){gCycle++;clearInterval(gInterval);clearTimeout(gFightTimeout);clearTimeout(gNextTimeout);gInterval=gFightTimeout=gNextTimeout=null}
 function gActive(){return gState&&['running','between'].includes(gState.phase)}
 function gConditions(){return {focus:$('focus').value,prep:+$('prep').value,label:$('focus').selectedOptions[0].textContent+' · '+$('prep').selectedOptions[0].textContent}}
@@ -217,21 +300,31 @@ function gReport(r,n){
   return '<details class="g-report"><summary><span class="g-history-index">'+(n+1)+'</span><span class="g-history-title"><strong>'+esc(r.b.name)+'</strong><small>'+esc(r.b.form)+'</small></span><span class="stage-badge '+(r.win?'won':'lost')+'">'+(r.win?'Cleared':'Defeat')+'</span></summary><div class="g-report-body"><h3>'+esc(r.w.name)+' wins · '+esc(r.difficulty)+' difficulty</h3>'+gPair(r.a,r.b)+(r.partial?'<p class="partial-report">Provisional rating: both fighters compared using their shared known attributes.</p>':'')+'<div class="odds-labels"><span>'+esc(r.a.name)+' <strong>'+gPct(r.p)+'</strong></span><span>'+esc(r.b.name)+' <strong>'+gPct(1-r.p)+'</strong></span></div><div class="odds"><span style="width:'+(r.p*100)+'%"></span><span style="width:'+((1-r.p)*100)+'%"></span></div><small>Pre-fight victory probabilities</small><div class="score-pair"><div><small>'+esc(displayName(r.a))+'</small><div class="score">'+r.sa.toFixed(1)+'</div>'+badge(r.a)+'</div><div><small>'+esc(displayName(r.b))+'</small><div class="score">'+r.sb.toFixed(1)+'</div>'+badge(r.b)+'</div></div><h3>Why '+esc(r.w.name)+' won</h3><p>'+esc(reason)+'</p><p>Winning form advantages: '+esc(edgeText(r.w,r.l))+'. Opposing form advantages: '+esc(edgeText(r.l,r.w))+'.</p><h3>Attribute comparison</h3>'+attrMarkup(r.a,r.b)+'<h3>Fight replay</h3><ol class="g-recap">'+r.recap.map(x=>'<li><strong>'+esc(x[0])+'</strong><p>'+esc(x[1])+'</p></li>').join('')+'</ol></div></details>'
 }
 function gRenderLadder(){
-  const selected=get($('gChoose').value),g=currentGauntlet(),stages=gState?.stages||gauntletStages(g,selected),n=gState?.results.length||0,phase=gState?.phase||'idle';
-  $('gLadderCount').textContent=stages.length+' fights';
-  $('gStages').innerHTML=stages.map((r,i)=>{let result=gState?.results[i],kind=result?(result.win?'won':'lost'):phase==='running'&&i===gState.index?'fighting':phase==='between'&&i===gState.index?'next':phase==='idle'&&i===0?'next':phase==='lost'||phase==='stopped'?'locked':'waiting',label={won:'Cleared',lost:'Defeat',fighting:'Fighting',next:'Next',locked:'Locked',waiting:'Upcoming'}[kind];return '<div class="g-stage '+kind+'"><span class="stage-number">'+(i+1)+'</span><div class="stage-name"><strong>'+esc(r.name)+'</strong><small>'+esc(r.form)+'</small></div><span class="stage-badge '+kind+'">'+label+'</span></div>'}).join('');
+  const selected=get($('gChoose').value),g=currentGauntlet(),stages=gState?.stages||gauntletStages(g,selected),phase=gState?.phase||'idle',custom=g.id==='custom',editable=custom&&!gActive(),length=customLength(),scroll=$('gStages').scrollTop;
+  $('gLadderHeading').textContent=editable?'Your opponent order':'Opponent ladder';
+  $('gLadderCount').textContent=custom&&!gState?stages.length+' / '+(length??'—')+' opponents':stages.length+' fights';
+  $('gStages').classList.toggle('custom-ladder',custom);
+  $('gStages').innerHTML=stages.map((r,i)=>{
+    let result=gState?.results[i],kind=result?(result.win?'won':'lost'):phase==='running'&&i===gState.index?'fighting':phase==='between'&&i===gState.index?'next':phase==='idle'&&i===0?'next':phase==='lost'||phase==='stopped'?'locked':'waiting';
+    const label={won:'Cleared',lost:'Defeat',fighting:'Fighting',next:'Next',locked:'Locked',waiting:'Upcoming'}[kind];
+    return '<div class="g-stage '+kind+(editable?' custom-stage':'')+'"><span class="stage-number">'+(i+1)+'</span><div class="stage-name"><strong>'+esc(r.name)+'</strong><small>'+esc(r.form)+'</small></div><span class="stage-badge '+kind+'">'+label+'</span>'+(editable?customRowActions(i,stages.length):'')+'</div>'
+  }).join('')||(custom?'<p class="custom-empty">Your lineup is empty. Search for an opponent and select Add opponent.</p>':'');
+  if(editable&&length!==null&&stages.length<length)$('gStages').innerHTML+='<div class="custom-pending">'+(length-stages.length)+' opponent slot'+(length-stages.length===1?'':'s')+' remaining</div>';
+  $('gStages').scrollTop=scroll||0;
 }
 function gRenderControls(){
-  const active=gActive(),phase=gState?.phase||'idle',g=currentGauntlet(),r=get($('gChoose').value);
+  const active=gActive(),phase=gState?.phase||'idle',g=currentGauntlet(),r=get($('gChoose').value),custom=g.id==='custom';
   const stages=gState?.stages||gauntletStages(g,r);
-  $('gDescription').textContent=g.description+' · '+stages.length+' sequential fights'+(r&&g.stages.includes(r.id)?' · matching challenger form skipped':'');
+  $('gCustomBuilder').classList.toggle('hide',!custom);
+  $('gDescription').textContent=custom?(customComplete()?'Your chosen opponents, in your chosen order. · '+stages.length+' sequential fights':'Fill the chosen number of opponent slots to start.'):(g.description+' · '+stages.length+' sequential fights'+(r&&g.stages.includes(r.id)?' · matching challenger form skipped':''));
   for(const id of ['gSearch','gChoose','gMode'])$(id).disabled=!!active;
-  $('run').disabled=!!active||!r||!stages.length;$('run').textContent=active?'Run in progress':gState?'Run again':'Run gauntlet';
+  $('run').disabled=!!active||!r||!stages.length||(custom&&!customComplete());$('run').textContent=active?'Run in progress':gState?'Run again':'Run gauntlet';
   $('gNext').classList.toggle('hide',phase!=='between');$('gStop').classList.toggle('hide',!active);
+  if(custom)customUpdateAdd();
 }
 function gRenderCurrent(){
   const gs=gState,r=get($('gChoose').value);
-  if(!gs){$('gResult').innerHTML='<div class="g-idle"><h3>'+(r?'Ready to run':'Choose your challenger')+'</h3><p>'+(r?esc(displayName(r))+' — each encounter uses a five-second simulation.':'Select a rated character and a challenge. Every fight is simulated individually.')+'</p></div>';return}
+  if(!gs){const incomplete=isCustom()&&!customComplete();$('gResult').innerHTML='<div class="g-idle"><h3>'+(!r?'Choose your challenger':incomplete?'Build your lineup':'Ready to run')+'</h3><p>'+(!r?'Select a rated challenger. Every fight is simulated individually.':incomplete?'Add opponents until the selected length is reached, then run your gauntlet.':esc(displayName(r))+' — each encounter uses a five-second simulation.')+'</p></div>';return}
   const phase=gs.phase,total=gs.stages.length,cleared=gs.results.filter(x=>x.win).length,last=gs.results[gs.results.length-1],opponent=gs.stages[gs.index];
   let header='<div class="g-run-head"><div><small>'+esc(gs.title)+'</small><h3>'+cleared+' of '+total+' cleared</h3></div><span class="g-run-state '+phase+'">'+({running:'In progress',between:'Between fights',won:'Completed',lost:'Run ended',stopped:'Stopped'}[phase]||'Ready')+'</span></div><div class="run-progress"><span style="width:'+(100*cleared/total)+'%"></span></div>';
   if(phase==='running'){
@@ -264,12 +357,12 @@ function beginGStage(){
     gs.index++;gs.phase='between';gRender();scheduleGNext();
   },FIGHT_MS);
 }
-function runGauntlet(){const r=get($('gChoose').value),g=currentGauntlet(),stages=gauntletStages(g,r);if(!r?.stats||!stages.length||gActive())return;gClearTimers();$('gHistory').innerHTML='';gState={title:g.title,challenger:r,stages,index:0,results:[],conditions:gConditions(),phase:'ready'};beginGStage()}
+function runGauntlet(){const r=get($('gChoose').value),g=currentGauntlet(),stages=gauntletStages(g,r);if(!r?.stats||!stages.length||gActive()||(g.id==='custom'&&!customComplete()))return;gClearTimers();$('gHistory').innerHTML='';gState={title:g.title,challenger:r,stages,index:0,results:[],conditions:gConditions(),phase:'ready'};beginGStage()}
 function stopGauntlet(){if(!gActive())return;gClearTimers();gState.phase='stopped';gRender()}
 function switchTab(id){if(!['home','battle','gauntlet'].includes(id))return;if(currentTab==='gauntlet'&&id!==currentTab&&gActive()){$('gAuto').checked=false;scheduleGNext()}currentTab=id;for(const sec of document.querySelectorAll('main>section'))sec.classList.toggle('hide',sec.id!==id);for(const b of document.querySelectorAll('nav button')){b.classList.toggle('active',b.dataset.tab===id);if(b.dataset.tab===id)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}window.scrollTo({top:0,behavior:'instant'});if(id==='gauntlet')scheduleGNext()}
 $('swap').onclick=()=>{[first,second]=[second,first];[searchTerms.A,searchTerms.B]=[searchTerms.B,searchTerms.A];renderBattle()};$('random').onclick=()=>{searchTerms.A=searchTerms.B='';first=ratedData[Math.random()*ratedData.length|0].id;do{second=ratedData[Math.random()*ratedData.length|0].id}while(first===second);renderBattle()};
 for(const id of ['focus','prep'])$(id).onchange=()=>{renderBattle()};
-$('gSearch').oninput=populateGauntlet;$('run').onclick=runGauntlet;$('gMode').onchange=resetGauntlet;$('gChoose').onchange=resetGauntlet;$('gAuto').onchange=scheduleGNext;$('gNext').onclick=beginGStage;$('gStop').onclick=stopGauntlet;
-document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.tab)switchTab(b.dataset.tab)});
+$('gSearch').oninput=populateGauntlet;$('run').onclick=runGauntlet;$('gMode').onchange=()=>{customCancelEdit();resetGauntlet()};$('gChoose').onchange=resetGauntlet;$('gAuto').onchange=scheduleGNext;$('gNext').onclick=beginGStage;$('gStop').onclick=stopGauntlet;$('gCustomSearch').oninput=()=>customPopulate();$('gCustomChoose').onchange=customUpdateAdd;$('gCustomLength').oninput=resetGauntlet;$('gCustomAdd').onclick=customSubmit;$('gCustomCancel').onclick=customCancelEdit;
+document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.tab)switchTab(b.dataset.tab);else if(b.dataset.customAction&&!b.disabled)customAction(b.dataset.customAction,Number(b.dataset.customIndex))});
 refresh();document.querySelector('nav [data-tab=home]').setAttribute('aria-current','page');
 </script></body></html>
